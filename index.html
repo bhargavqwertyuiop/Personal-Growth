@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Growth Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-brand">
+                <i class="fas fa-seedling"></i>
+                <h1>Growth Dashboard</h1>
+            </div>
+            <div class="nav-tabs">
+                <button class="nav-tab active" data-tab="dashboard">
+                    <i class="fas fa-chart-line"></i>
+                    Dashboard
+                </button>
+                <button class="nav-tab" data-tab="habits">
+                    <i class="fas fa-check-circle"></i>
+                    Habits
+                </button>
+                <button class="nav-tab" data-tab="moods">
+                    <i class="fas fa-smile"></i>
+                    Moods
+                </button>
+                <button class="nav-tab" data-tab="achievements">
+                    <i class="fas fa-trophy"></i>
+                    Achievements
+                </button>
+                <button class="nav-tab" data-tab="garden">
+                    <i class="fas fa-leaf"></i>
+                    Garden
+                </button>
+                <button class="nav-tab" data-tab="constellation">
+                    <i class="fas fa-star"></i>
+                    Stars
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Tab -->
+            <div class="tab-content active" id="dashboard">
+                <div class="dashboard-grid">
+                    <div class="stats-card">
+                        <h3>Today's Progress</h3>
+                        <div class="stats-row">
+                            <div class="stat">
+                                <span class="stat-number" id="habits-completed">0</span>
+                                <span class="stat-label">Habits Completed</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number" id="current-streak">0</span>
+                                <span class="stat-label">Day Streak</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number" id="total-achievements">0</span>
+                                <span class="stat-label">Achievements</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mood-summary-card">
+                        <h3>Recent Mood</h3>
+                        <div class="mood-display">
+                            <div class="mood-emoji" id="recent-mood">😊</div>
+                            <p id="mood-date">Today</p>
+                        </div>
+                    </div>
+
+                    <div class="progress-chart-card">
+                        <h3>Weekly Progress</h3>
+                        <canvas id="progressChart" width="400" height="200"></canvas>
+                    </div>
+
+                    <div class="quick-actions-card">
+                        <h3>Quick Actions</h3>
+                        <div class="quick-actions">
+                            <button class="quick-btn" onclick="openAddHabitModal()">
+                                <i class="fas fa-plus"></i>
+                                Add Habit
+                            </button>
+                            <button class="quick-btn" onclick="logMoodQuick()">
+                                <i class="fas fa-heart"></i>
+                                Log Mood
+                            </button>
+                            <button class="quick-btn" onclick="openAddAchievementModal()">
+                                <i class="fas fa-medal"></i>
+                                Add Achievement
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Habits Tab -->
+            <div class="tab-content" id="habits">
+                <div class="section-header">
+                    <h2>Daily Habits</h2>
+                    <button class="btn-primary" onclick="openAddHabitModal()">
+                        <i class="fas fa-plus"></i>
+                        Add Habit
+                    </button>
+                </div>
+                <div class="habits-container" id="habits-list">
+                    <!-- Habits will be dynamically inserted here -->
+                </div>
+            </div>
+
+            <!-- Moods Tab -->
+            <div class="tab-content" id="moods">
+                <div class="section-header">
+                    <h2>Mood Tracker</h2>
+                    <p class="section-subtitle">How are you feeling today?</p>
+                </div>
+                <div class="mood-selector">
+                    <div class="mood-options">
+                        <button class="mood-btn" data-mood="amazing" data-emoji="🤩">
+                            <span class="mood-emoji">🤩</span>
+                            <span class="mood-label">Amazing</span>
+                        </button>
+                        <button class="mood-btn" data-mood="happy" data-emoji="😊">
+                            <span class="mood-emoji">😊</span>
+                            <span class="mood-label">Happy</span>
+                        </button>
+                        <button class="mood-btn" data-mood="good" data-emoji="🙂">
+                            <span class="mood-emoji">🙂</span>
+                            <span class="mood-label">Good</span>
+                        </button>
+                        <button class="mood-btn" data-mood="neutral" data-emoji="😐">
+                            <span class="mood-emoji">😐</span>
+                            <span class="mood-label">Neutral</span>
+                        </button>
+                        <button class="mood-btn" data-mood="low" data-emoji="😔">
+                            <span class="mood-emoji">😔</span>
+                            <span class="mood-label">Low</span>
+                        </button>
+                        <button class="mood-btn" data-mood="sad" data-emoji="😢">
+                            <span class="mood-emoji">😢</span>
+                            <span class="mood-label">Sad</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="mood-history">
+                    <h3>Mood History</h3>
+                    <div class="mood-timeline" id="mood-timeline">
+                        <!-- Mood history will be displayed here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Achievements Tab -->
+            <div class="tab-content" id="achievements">
+                <div class="section-header">
+                    <h2>Achievements</h2>
+                    <button class="btn-primary" onclick="openAddAchievementModal()">
+                        <i class="fas fa-plus"></i>
+                        Add Achievement
+                    </button>
+                </div>
+                <div class="achievements-container" id="achievements-list">
+                    <!-- Achievements will be dynamically inserted here -->
+                </div>
+            </div>
+
+            <!-- Garden Visualization Tab -->
+            <div class="tab-content" id="garden">
+                <div class="section-header">
+                    <h2>Your Growth Garden</h2>
+                    <p class="section-subtitle">Watch your progress bloom into a beautiful garden</p>
+                </div>
+                <div class="garden-container">
+                    <div class="garden-scene" id="garden-scene">
+                        <div class="garden-ground"></div>
+                        <div class="garden-plants" id="garden-plants">
+                            <!-- Plants will be dynamically generated based on progress -->
+                        </div>
+                        <div class="garden-sky">
+                            <div class="sun"></div>
+                            <div class="clouds">
+                                <div class="cloud cloud1"></div>
+                                <div class="cloud cloud2"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="garden-stats">
+                        <div class="garden-stat">
+                            <span class="stat-value" id="garden-level">1</span>
+                            <span class="stat-name">Garden Level</span>
+                        </div>
+                        <div class="garden-stat">
+                            <span class="stat-value" id="plants-count">0</span>
+                            <span class="stat-name">Plants Grown</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Constellation Tab -->
+            <div class="tab-content" id="constellation">
+                <div class="section-header">
+                    <h2>Constellation of Growth</h2>
+                    <p class="section-subtitle">Each achievement lights up a star in your personal constellation</p>
+                </div>
+                <div class="constellation-container">
+                    <div class="night-sky" id="night-sky">
+                        <!-- Stars will be dynamically generated -->
+                    </div>
+                    <div class="constellation-legend">
+                        <div class="legend-item">
+                            <div class="star-sample completed"></div>
+                            <span>Completed Achievement</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="star-sample habit"></div>
+                            <span>Habit Milestone</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="star-sample mood"></div>
+                            <span>Mood Streak</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal-overlay" id="modal-overlay">
+        <!-- Add Habit Modal -->
+        <div class="modal" id="add-habit-modal">
+            <div class="modal-header">
+                <h3>Add New Habit</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="habit-form">
+                    <div class="form-group">
+                        <label for="habit-name">Habit Name</label>
+                        <input type="text" id="habit-name" placeholder="e.g., Drink 8 glasses of water" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="habit-category">Category</label>
+                        <select id="habit-category">
+                            <option value="health">Health</option>
+                            <option value="productivity">Productivity</option>
+                            <option value="learning">Learning</option>
+                            <option value="social">Social</option>
+                            <option value="creative">Creative</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" onclick="closeModal()">Cancel</button>
+                        <button type="submit" class="btn-primary">Add Habit</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Add Achievement Modal -->
+        <div class="modal" id="add-achievement-modal">
+            <div class="modal-header">
+                <h3>Add Achievement</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="achievement-form">
+                    <div class="form-group">
+                        <label for="achievement-title">Achievement Title</label>
+                        <input type="text" id="achievement-title" placeholder="e.g., Completed first week of meditation" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="achievement-description">Description</label>
+                        <textarea id="achievement-description" placeholder="Describe your achievement..."></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" onclick="closeModal()">Cancel</button>
+                        <button type="submit" class="btn-primary">Add Achievement</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
